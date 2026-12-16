@@ -4,7 +4,7 @@ on:
     inputs:
       model:
         description: faster-whisper model size
-        default: small
+        default: medium
 permissions:
   contents: read
 jobs:
@@ -37,7 +37,7 @@ jobs:
         with: { python-version: '3.11' }
       - run: pip install -q faster-whisper rapidfuzz numpy
       - name: Align narration to script words
-        run: python3 scripts/align_whisper.py inputs/narration.wav timing/script_items.json out/align.json "${{ github.event.inputs.model || 'small' }}"
+        run: python3 scripts/align_whisper.py inputs/narration.wav timing/script_items.json out/align.json "${{ github.event.inputs.model || 'medium' }}"
       - uses: actions/upload-artifact@v4
         with:
           name: alignment
