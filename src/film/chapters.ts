@@ -23,7 +23,7 @@ export const CHAPTERS: Chapter[] = [
     n(6, emote("maa", "terrified"), cond("maa", "pale", "face"), fx("shot", "creep", { who: "maa", dur: 140 })),
   ]),
 
-  chapter({ id: "c03-dont-answer", title: "Mother's warning; the voice of the dead father", from: 7, to: 17, scene: "kh-aangan-night", handheld: 0.6,
+  chapter({ id: "c03-dont-answer", title: "Mother's warning; the voice of the dead father", from: 7, to: 17, scene: "kh-aangan-night",
     voices: { 10: "unknown", 14: "father" },
     roles: [role("mohan", "yard", { props: ["lantern"] }), role("maa", "doorstep")] }, () => [
     n(7, seq(walk("maa", { near: "mohan", gap: 80 }), grab("maa", "mohan"))),
@@ -165,7 +165,7 @@ export const CHAPTERS: Chapter[] = [
     s(93, "maa", { emo: "sad", g: "beckon" }),
   ]),
 
-  chapter({ id: "c16-three-am", title: "3 a.m.: footsteps in the courtyard; mother's voice from outside — but she lies beside him", from: 94, to: 106, scene: "kh-ghar-night", handheld: 0.45,
+  chapter({ id: "c16-three-am", title: "3 a.m.: footsteps in the courtyard; mother's voice from outside — but she lies beside him", from: 94, to: 106, scene: "kh-ghar-night",
     voices: { 100: "mother-imitation", 104: "mother-imitation" },
     roles: [role("mohan", "bed-a"), role("maa", "bed-b")] }, () => [
     n(94, posture("mohan", "lie", 40), posture("maa", "lie", 40), emote("mohan", "tired")),
@@ -307,7 +307,7 @@ export const CHAPTERS: Chapter[] = [
     n(172, emote("maa", "worried")),
   ]),
 
-  chapter({ id: "c31-gate-opens", title: "The baada door opens: twenty buffaloes — and a man by the last stake", from: 173, to: 182, scene: "kh-baada-amavasya", handheld: 0.25,
+  chapter({ id: "c31-gate-opens", title: "The baada door opens: twenty buffaloes — and a man by the last stake", from: 173, to: 182, scene: "kh-baada-amavasya",
     roles: [role("mohan", "gate", { props: NIGHT_LANTERN }), role("maa", "gate"), role("nathua", "ground-stake", { props: ["stick"] })] }, () => [
     n(173, event("door-open"), fx("shot", "creep", { who: "mohan", dur: 160 }), { t: "apparate", who: "nathua", mode: "invisible", dur: 1 }),
     n(174, react("mohan", "gasp", 20), emote("mohan", "shock")),
@@ -346,7 +346,7 @@ export const CHAPTERS: Chapter[] = [
     n(199, posture("jagat", "kneel", 30), emote("jagat", "grief")),
   ]),
 
-  chapter({ id: "c34-confession", title: "Confession; 'my count is complete'; he walks to the last stake", from: 200, to: 204, scene: "kh-baada-ring", handheld: 0.3,
+  chapter({ id: "c34-confession", title: "Confession; 'my count is complete'; he walks to the last stake", from: 200, to: 204, scene: "kh-baada-ring",
     roles: [role("mohan", "register"), role("maa", "mid"), role("nathua", "beyond-stake", { props: ["stick"] }), role("jagat", "gate")] }, () => [
     s(200, "jagat", { emo: "grief", emo2: "terrified", mix: 0.4, g: "clutch" }, posture("jagat", "kneel", 20)),
     n(201, look("nathua", "gate", 90), emote("nathua", "sad")),
@@ -371,7 +371,7 @@ export const CHAPTERS: Chapter[] = [
   ]),
 
   // ───────────────────────── THE AFTERMATH ─────────────────────────
-  chapter({ id: "c37-wakes", title: "Another night: Mohan wakes to a bell outside", from: 212, to: 216, scene: "kh-ghar-night", handheld: 0.2,
+  chapter({ id: "c37-wakes", title: "Another night: Mohan wakes to a bell outside", from: 212, to: 216, scene: "kh-ghar-night",
     roles: [role("mohan", "bed-a")] }, () => [
     n(212, emote("mohan", "relieved"), posture("mohan", "sleep", 40)),
     n(213, posture("mohan", "wake", 30)),

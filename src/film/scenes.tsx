@@ -42,30 +42,36 @@ const SkyFor: React.FC<{ id: string; tod: Tod; f: number }> = ({ id, tod, f }) =
   );
 };
 
-/** whole-frame night grade: cool multiply wash with a warm hole around the lantern (ctx.lightAt) + fixed practical lights */
+/** whole-frame night grade — plain alpha blending only (the engine draws Overlay inside an isolated face-mask group, so blend modes have no backdrop there).
+ *  Cool dark wash that opens up around the lantern (ctx.lightAt) + soft warm practical-light pools. */
 const NightWash: React.FC<{ ctx: SceneCtx; id: string; tod: Tod; lamps?: { x: number; y: number; r: number }[] }> = ({ ctx, id, tod, lamps = [] }) => {
-  const base = tod === "dark" ? "rgb(70,82,140)" : tod === "night" ? "rgb(92,106,170)" : "rgb(190,150,150)";
+  const rgb = tod === "dusk" ? "58,34,56" : tod === "dark" ? "6,10,38" : "10,16,52";
+  const a = tod === "dusk" ? 0.3 : tod === "dark" ? 0.62 : 0.52;
   const L = ctx.lightAt;
   return (
     <g opacity={1 - ctx.blackout * 0.2}>
       <defs>
-        <radialGradient id={`nw-${id}`} gradientUnits="userSpaceOnUse" cx={L?.x ?? 960} cy={L?.y ?? 700} r={720}>
-          <stop offset="0" stopColor={L ? "#fff3dc" : base} />
-          <stop offset="0.22" stopColor={L ? "#d9d4d8" : base} />
-          <stop offset="1" stopColor={base} />
+        <radialGradient id={`nw-${id}`} gradientUnits="userSpaceOnUse" cx={L?.x ?? 960} cy={L?.y ?? 700} r={760}>
+          <stop offset="0" stopColor={`rgba(${rgb},${L ? 0.04 : a})`} />
+          <stop offset="0.3" stopColor={`rgba(${rgb},${L ? a * 0.55 : a})`} />
+          <stop offset="1" stopColor={`rgba(${rgb},${a})`} />
         </radialGradient>
         {lamps.map((_, i) => (
           <radialGradient key={i} id={`lamp-${id}-${i}`}>
-            <stop offset="0" stopColor="rgba(255,190,100,0.62)" />
-            <stop offset="1" stopColor="rgba(255,190,100,0)" />
+            <stop offset="0" stopColor="rgba(255,176,84,0.34)" />
+            <stop offset="1" stopColor="rgba(255,176,84,0)" />
           </radialGradient>
         ))}
+        <radialGradient id={`lg-${id}`}>
+          <stop offset="0" stopColor="rgba(255,190,100,0.30)" />
+          <stop offset="1" stopColor="rgba(255,190,100,0)" />
+        </radialGradient>
       </defs>
-      <rect x={-600} y={-600} width={3200} height={2400} fill={`url(#nw-${id})`} style={{ mixBlendMode: "multiply" }} />
+      <rect x={-600} y={-600} width={3200} height={2400} fill={`url(#nw-${id})`} />
       {lamps.map((l, i) => (
-        <circle key={i} cx={l.x} cy={l.y} r={l.r * (1 + Math.sin(ctx.f / 9 + i) * 0.015)} fill={`url(#lamp-${id}-${i})`} style={{ mixBlendMode: "screen" }} />
+        <circle key={i} cx={l.x} cy={l.y} r={l.r * (1 + Math.sin(ctx.f / 9 + i) * 0.015)} fill={`url(#lamp-${id}-${i})`} />
       ))}
-      {L && <circle cx={L.x} cy={L.y} r={330} fill="rgba(255,176,84,0.17)" style={{ mixBlendMode: "screen" }} />}
+      {L && <circle cx={L.x} cy={L.y} r={360 * (1 + Math.sin(ctx.f / 7) * 0.012)} fill={`url(#lg-${id})`} />}
     </g>
   );
 };

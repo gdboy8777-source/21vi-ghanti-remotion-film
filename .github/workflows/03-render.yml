@@ -47,7 +47,10 @@ jobs:
           npx remotion render src/film/index.ts Film out/seg_${{ matrix.idx }}.mp4 --frames=${{ matrix.start }}-${{ matrix.end }} --muted --codec=h264 --crf=19 --pixel-format=yuv420p --image-format=jpeg --jpeg-quality=96 --log=error
           ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames,width,height,r_frame_rate -of default=nw=1 out/seg_${{ matrix.idx }}.mp4
       - uses: actions/upload-artifact@v4
-        with: { name: seg-${{ matrix.idx }}, path: out/seg_${{ matrix.idx }}.mp4, retention-days: 7 }
+        with:
+          name: seg-${{ matrix.idx }}
+          path: out/seg_${{ matrix.idx }}.mp4
+          retention-days: 7
   thumbs:
     runs-on: ubuntu-22.04
     steps:
