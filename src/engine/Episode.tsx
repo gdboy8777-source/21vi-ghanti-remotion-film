@@ -28,6 +28,8 @@ export type EpisodeProps = {
   v2?: boolean;
 };
 
+const SHOW_NARR_BAR: boolean = (0 as number) === 1; // film patch: narration is NOT burned in (separate .srt)
+
 function handheldAt(tl: Timeline, f: number, i: number) {
   const t = f / 30;
   const dx = (noise2D("hx", t * 0.55, 0) * 11 + noise2D("hx2", t * 1.9, 5) * 4.5) * i;
@@ -199,7 +201,7 @@ export const EpisodeFrame: React.FC<EpisodeProps & { f: number }> = ({ tl, f, ha
           </svg>
         )}
 
-        {fd.narr && (
+        {SHOW_NARR_BAR && fd.narr && (
           <div
             style={{
               position: "absolute",

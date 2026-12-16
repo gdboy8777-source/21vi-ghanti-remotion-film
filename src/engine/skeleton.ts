@@ -203,6 +203,8 @@ export const PROP_INFO: Record<PropKind, PropInfo> = {
   basket: { mode: "one", pref: "L", out: 54, down: 124, label: "टोकरी" },
   phone: { mode: "one", pref: "L", role: "off", out: 26, down: 66, label: "फ़ोन" },
   candle: { mode: "one", pref: "R", out: 28, down: 72, label: "मोमबत्ती/दीया" },
+  lantern: { mode: "one", pref: "R", out: 34, down: 92, label: "लालटेन" },
+  bell: { mode: "one", pref: "R", out: 30, down: 82, label: "पीतल की घंटी" },
   bat: { mode: "one", pref: "R", out: 46, down: 112, label: "बल्ला" },
   fish: { mode: "one", pref: "R", out: 50, down: 118, label: "मछली" },
   book: { mode: "one", pref: "L", out: 26, down: 84, label: "किताब" },

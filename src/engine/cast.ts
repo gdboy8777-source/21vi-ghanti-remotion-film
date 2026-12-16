@@ -443,6 +443,10 @@ export function castStory(story: Story, seed: number): CastMember[] {
     for (let i = 0; i < 6 && usedArch.has(arch) && slot.pool.length > 1; i++) arch = r.pick(slot.pool);
     usedArch.add(arch);
     const spec = makeCharacter(arch, seed + hashStr(slot.id), slot.id, used);
+    if (slot.spec) {
+      Object.assign(spec, slot.spec);
+      if (slot.spec.top && !slot.spec.topLight) spec.topLight = shade(slot.spec.top.startsWith("#") ? slot.spec.top : "#888888", 38);
+    }
     if (slot.wet) spec.wet = 1;
     return { id: slot.id, spec, spot: slot.spot, props: slot.props ?? [], hidden: !!slot.hidden, profile: makeProfile(spec) };
   });

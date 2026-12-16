@@ -49,6 +49,8 @@ export const GRIPS: Record<string, GripProfile> = {
   money: { fingers: [0.62, 0.7, 0.9, 0.95], thumb: 0.72, behind: false, bend: [1.0, 1.1, 0.8], kind: "pinch" },
   towel: { fingers: [0.78, 0.86, 0.95, 1.0], thumb: 0.8, behind: false, bend: [1.0, 1.2, 0.9], kind: "gather" },
   candle: { ...CYL, fingers: [0.8, 0.86, 0.92, 0.96], thumb: 0.8 },
+  lantern: { ...CYL, fingers: [0.8, 0.86, 0.92, 0.96], thumb: 0.8 },
+  bell: { ...CYL, fingers: [0.72, 0.8, 0.88, 0.94], thumb: 0.74 },
   bag: CYL,
   basket: CYL,
   fish: { ...CYL, fingers: [0.8, 0.86, 0.92, 0.96] },

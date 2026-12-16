@@ -281,8 +281,8 @@ interface Conflict {
 const SENT = /[^।?!…]+[।?!…]*/g;
 const DELAYS = [0, 6, 12, 18, 24, 36, 48, 60, 80, 100, 130, 160, 200, 240];
 
-export function compile(storyKey: string, seed: number, opts: CompileOpts = {}): Timeline {
-  const story = STORY_BY_KEY[storyKey] ?? STORY_BY_KEY["tea-stall"];
+export function compile(storyKey: string | import("./types").Story, seed: number, opts: CompileOpts = {}): Timeline {
+  const story = typeof storyKey === "string" ? STORY_BY_KEY[storyKey] ?? STORY_BY_KEY["tea-stall"] : storyKey;
   const scene = SCENES[story.scene];
   const cast = castStory(story, seed);
   const ids = cast.map((c) => c.id);
@@ -1102,6 +1102,10 @@ export function compile(storyKey: string, seed: number, opts: CompileOpts = {}):
           }
         }
         return t + dur;
+      }
+      case "sync": {
+        const c = audio?.cues[cueIdx];
+        return c ? Math.max(t, c.start - (a.lead ?? 0)) : t;
       }
       case "wait":
         return t + a.frames;

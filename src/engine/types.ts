@@ -64,7 +64,9 @@ export type PropKind =
   | "notebook"
   | "pen"
   | "broom"
-  | "ladle";
+  | "ladle"
+  | "lantern"
+  | "bell";
 
 export type GestureName =
   | "rest"
@@ -225,7 +227,7 @@ export interface CharSpec {
 
 export type BdSceneId = "tea-stall" | "courtyard" | "ghat" | "bazaar" | "flat" | "rainy-home" | "street" | "lane";
 export type IndiaSceneId = "up-courtyard" | "punjab-dhaba" | "delhi-gali" | "mumbai-chawl" | "railway-platform" | "rajasthan-haveli" | "sabzi-mandi" | "ganga-ghat" | "city-flat" | "village-pond" | "kerala-tharavad" | "temple-street" | "police-thana" | "hospital-ward" | "kolkata-gali";
-export type SceneId = BdSceneId | IndiaSceneId;
+export type SceneId = BdSceneId | IndiaSceneId | (string & {});
 
 export interface Spot {
   id: string;
@@ -338,6 +340,7 @@ export type Action =
   | { t: "react"; who: string; kind: "nod" | "shake" | "laugh" | "gasp" | "sigh" | "tilt"; dur?: number }
   | { t: "look"; who: string; at: string; dur: number }
   | { t: "event"; name: "blackout" | "candle" | "lights" | "door-open" | "door-close" | "thunder" }
+  | { t: "sync"; lead?: number } // film patch: hold the action chain until (next audio cue start - lead)
   | { t: "wait"; frames: number }
   // ── V3 genre actions (additive; old story JSON stays valid)
   | { t: "fx"; kind: FxKind; mode?: string; level?: number; dur?: number; who?: string; delay?: number }
@@ -355,6 +358,8 @@ export interface RoleSlot {
   props?: PropKind[];
   wet?: boolean; // arrives soaked (rain) – Indian edition
   hidden?: boolean; // not on screen at the start (will "enter")
+  /** film patch: fixed character design overrides applied on top of the archetype */
+  spec?: Partial<CharSpec>;
 }
 
 export interface Story {

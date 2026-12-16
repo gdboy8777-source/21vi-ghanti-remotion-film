@@ -1,0 +1,45 @@
+name: 02 · Smoke test + style validation (remote)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    env:
+      INPUT_NARRATION_ID: ${{ secrets.INPUT_NARRATION_ID }}
+      INPUT_MUSIC_ID: ${{ secrets.INPUT_MUSIC_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - name: Runner limits
+        run: nproc; free -h; df -h / | tail -1
+      - name: System libs (Chrome headless, ffmpeg, python imaging)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2 python3-pil python3-numpy
+      - run: npm ci --no-audit --no-fund
+      - name: Dashboard production build
+        run: npm run build
+      - name: Compile every chapter + sync audit (source of the animation vs. aligned narration)
+        run: |
+          mkdir -p out/stills
+          npx tsx scripts/compile_check.ts | tee out/compile_check.txt
+          npx tsx scripts/audit_sync.ts | tee out/sync_audit.txt
+      - run: scripts/fetch_inputs.sh narration music
+      - name: Audio facts
+        run: ffprobe -v error -show_entries stream=codec_name,sample_rate,channels,duration -of default=nw=1 inputs/narration.wav | tee out/audio_probe.txt
+      - name: Style-validation stills (close-up, two-shot, interaction, Devanagari, environment)
+        run: |
+          FR=$(npx tsx scripts/pick_frames.ts); echo "$FR"
+          for kv in $FR; do L=${kv%%:*}; N=${kv##*:}; npx remotion still src/film/index.ts Film out/stills/$L.png --frame=$N --log=error; done
+          for t in Thumb1 Thumb2 Thumb3; do npx remotion still src/film/index.ts $t out/stills/$t.png --frame=0 --log=error; done
+      - name: Throughput probe (90 frames) + audio mux smoke
+        run: |
+          S=$(date +%s); npx remotion render src/film/index.ts Film out/probe.mp4 --frames=2000-2089 --muted --codec=h264 --crf=19 --image-format=jpeg --jpeg-quality=95 --log=error; E=$(date +%s)
+          echo "90 frames in $((E-S)) s  => $(python3 -c "print(round(90/max(1,$E-$S),2))") fps (incl. startup)" | tee out/throughput.txt
+          ffmpeg -y -loglevel error -ss 66.6 -t 3 -i inputs/narration.wav -i out/probe.mp4 -map 1:v -map 0:a -c:v copy -c:a aac out/probe_av.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames -of default=nw=1 out/probe_av.mp4 | tee -a out/throughput.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: smoke, path: out/, retention-days: 14 }

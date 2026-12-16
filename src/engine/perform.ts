@@ -1009,6 +1009,13 @@ export function frameOf(tl: Timeline, f: number): FrameData {
       ctx.lightAt = { x: hw.x, y: hw.y - 40 * a.s };
     }
   }
+  for (const a of actors) {
+    // film patch: a held lantern is the practical light source of the shot (drives the warm pool in the night wash)
+    const lan = a.holds.find((hd) => hd.kind === "lantern");
+    if (!lan) continue;
+    const hw = handWorldOf(a, lan.hand === "L" ? "L" : "R");
+    ctx.lightAt = { x: hw.x, y: hw.y + 26 * a.s };
+  }
   return {
     f,
     ctx,

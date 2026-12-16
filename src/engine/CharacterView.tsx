@@ -560,6 +560,35 @@ export const PropArt: React.FC<{ kind: PropKind; lit?: boolean; f: number; floor
           <rect x={-9} y={-16} width={18} height={32} rx={2} fill="#9fd0f0" />
         </g>
       );
+    case "lantern": {
+      // hurricane lantern (lalten): ring handle at the hand, glass chimney below, steady flame, soft warm glow
+      const fl = 1 + Math.sin(f / 5.5) * 0.04;
+      return (
+        <g>
+          <circle cx={0} cy={26} r={190} fill="url(#lanternGlow)" opacity={0.55} style={{ pointerEvents: "none" }} />
+          <path d="M -9,2 Q 0,-16 9,2" fill="none" stroke={INK} strokeWidth={4} />
+          <rect x={-13} y={2} width={26} height={7} rx={2} fill="#5a4a3a" stroke={INK} strokeWidth={3} />
+          <path d="M -13,9 L -17,38 Q 0,44 17,38 L 13,9 Z" fill="#ffe7a8" fillOpacity={0.88} stroke={INK} strokeWidth={3.5} />
+          <ellipse cx={0} cy={26} rx={7 * fl} ry={11 * fl} fill="#ffb347" stroke={INK} strokeWidth={2} />
+          <ellipse cx={0} cy={28} rx={3} ry={6} fill="#fff6c8" />
+          <rect x={-19} y={38} width={38} height={9} rx={3} fill="#5a4a3a" stroke={INK} strokeWidth={3} />
+          <defs>
+            <radialGradient id="lanternGlow"><stop offset="0%" stopColor="#ffc15a" stopOpacity={0.75} /><stop offset="100%" stopColor="#ffc15a" stopOpacity={0} /></radialGradient>
+          </defs>
+        </g>
+      );
+    }
+    case "bell":
+      // small dull-brass bell (Nathua's), tied with a thread; engraved band suggests the name
+      return (
+        <g transform="translate(0,-2)">
+          <line x1={0} y1={-12} x2={0} y2={0} stroke={INK} strokeWidth={3} />
+          <path d="M -16,34 Q -15,4 0,2 Q 15,4 16,34 Z" fill="#b8892f" stroke={INK} strokeWidth={3.5} />
+          <path d="M -13,24 Q 0,28 13,24" fill="none" stroke="#7a5a1c" strokeWidth={2.5} />
+          <rect x={-18} y={32} width={36} height={6} rx={3} fill="#a07a28" stroke={INK} strokeWidth={3} />
+          <circle cx={0} cy={42} r={4} fill="#7a5a1c" stroke={INK} strokeWidth={2} />
+        </g>
+      );
     case "candle":
       return (
         <g transform="translate(0,-8)">

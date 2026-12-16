@@ -8,6 +8,7 @@ import { rainyHome } from "./rainyHome";
 import { street } from "./street";
 import { lane } from "./lane";
 import { upgradeScene } from "./extras";
+import { FILM_SCENES } from "../../film/scenes";
 import { INDIA_SCENES_A } from "../india/scenesA";
 import { INDIA_SCENES_B } from "../india/scenesB";
 import { INDIA_SCENES_C } from "../india/scenesC";
@@ -22,6 +23,7 @@ const RAW: Record<SceneId, SceneDef> = {
   "rainy-home": rainyHome,
   street,
   lane,
+  ...(Object.fromEntries(FILM_SCENES.map((sc) => [sc.id, sc])) as Record<string, SceneDef>),
   ...(Object.fromEntries([...INDIA_SCENES_A, ...INDIA_SCENES_B, ...INDIA_SCENES_C, ...INDIA_SCENES_D].map((sc) => [sc.id, sc])) as Record<IndiaSceneId, SceneDef>),
 };
 export const SCENES: Record<SceneId, SceneDef> = Object.fromEntries(Object.entries(RAW).map(([k, v]) => [k, upgradeScene(v)])) as Record<SceneId, SceneDef>;
