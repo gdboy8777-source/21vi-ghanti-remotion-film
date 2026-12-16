@@ -1,0 +1,45 @@
+name: 01 · Audio probe + Hindi narration alignment
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: faster-whisper model size
+        default: small
+permissions:
+  contents: read
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      INPUT_NARRATION_ID: ${{ secrets.INPUT_NARRATION_ID }}
+      INPUT_MUSIC_ID: ${{ secrets.INPUT_MUSIC_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Runner limits
+        run: |
+          nproc; free -h; df -h / | tail -1
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: scripts/fetch_inputs.sh narration music
+      - name: Probe audio (sample rate, duration, frame count @30fps)
+        run: |
+          mkdir -p out
+          ffprobe -v error -show_format -show_streams -of json inputs/narration.wav > out/narration_probe.json
+          ffprobe -v error -show_format -show_streams -of json inputs/music.mp3 > out/music_probe.json
+          python3 - <<'PY'
+          import json
+          p=json.load(open('out/narration_probe.json')); s=p['streams'][0]
+          d=float(p['format']['duration'])
+          r={'codec':s['codec_name'],'sample_rate':int(s['sample_rate']),'channels':s['channels'],'duration_s':d,'fps':30,'frames_exact':d*30,'frames_ceil':-int(-d*30//1)}
+          json.dump(r,open('out/audio_facts.json','w'),indent=1); print(r)
+          PY
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q faster-whisper rapidfuzz numpy
+      - name: Align narration to script words
+        run: python3 scripts/align_whisper.py inputs/narration.wav timing/script_items.json out/align.json "${{ github.event.inputs.model || 'small' }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alignment
+          path: out/
+          retention-days: 30
